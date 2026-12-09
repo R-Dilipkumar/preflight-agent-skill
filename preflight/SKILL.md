@@ -25,7 +25,7 @@ Topics (keep this list in sync when you add a file):
 
 ## 1. Before planning or building
 
-1. Read the project's `session.md` if it exists ("Start here" and "Next").
+1. Read the project's `session.md` if it exists ("Start here" and the last 3 log entries).
 2. Read `lessons/general.md` and every topic file that matches the project.
 3. List the risky choices in the plan: anything new to us, tied to a version, tied to a device, or where training knowledge may be out of date (model names, deprecations, platform rules). Run `research.md` on each. Skip choices a lesson already settles.
 4. Add a short "Checked before starting" part to the plan: what was checked and which lessons apply. A few lines, not an essay.
@@ -38,12 +38,19 @@ Topics (keep this list in sync when you add a file):
 
 ## 3. After a snag is fixed: save the lesson
 
-A snag is anything that cost a retry: a build or runtime failure, works on the emulator but not the phone, a deprecated or retired API, the wrong library or model version, a platform limit, a wrong assumption.
+A snag is anything that cost a retry: a build or runtime failure, works on the emulator but not the phone, a deprecated or retired API, the wrong library or model version, a platform limit, a wrong assumption. A correction from the user, or the same catch in two reviews, counts too.
 
 Ask: **"What check, done before starting, would have avoided this?"**
 - No sensible check (a typo, a logic slip tests caught quickly, the user changed their mind): save nothing.
 - A general habit: save a **rule**.
 - A specific tech detail: save a **fact**, with the month it was checked.
+
+Where it goes (the first that fits):
+1. A tool can check it (a lint or type rule, a test, a hook, a DB constraint): add that check instead of a line of text.
+2. A gotcha in one project or module: one line in that project's session.md ("Found") or its instructions file, with the symptom, the cause, the fix and how to prevent it.
+3. A step in a procedure that has its own skill (a release, a deploy, a cleanup): that skill's SKILL.md.
+4. A rule for how the agent works, broken twice or more: one checkable line in your global or project instructions file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`...).
+5. Anything else that will help other projects: a rule or fact in the lessons files, as below.
 
 Then:
 1. Read the target lessons file. If a similar entry exists, sharpen it instead of adding a new one.
@@ -59,6 +66,7 @@ Formats:
 
 Keeping it useful:
 - Each lessons file stays under about 60 lines. When it grows past that, merge similar entries and drop ones that no longer matter.
+- Size gate: `lessons/general.md` and your global instructions file are read for every project, so give each a size cap. At the cap, first merge, prune or move a rule out (to a hook, a skill or a topic file) before adding a line. Keep a line only if removing it would make a fresh session make a mistake.
 - Facts older than 6 months: re-check before trusting; update the date or delete.
 - Write lessons so they help on a different project, not only this one.
 - Never store secrets, keys, passwords, emails, phone numbers or device IDs here.

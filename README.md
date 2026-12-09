@@ -13,10 +13,10 @@ A lot of time in AI-assisted coding goes on the same loop: build something, find
 ## Features
 
 - **Check before building:** before using any library, API, SDK version, AI model or cloud service, the agent checks the official docs for deprecation, platform support, licence and known issues, and compares 2–3 options.
-- **Lessons that grow:** after a bug is fixed, the agent asks "what check would have avoided this?" and saves one line: a general **rule**, or a specific **fact** with a date.
+- **Lessons that grow:** after a bug is fixed or you correct the agent, it asks "what check would have avoided this?" and saves one line: a general **rule**, or a specific **fact** with a date. If a tool can catch it instead (a test, a lint rule, a hook), it adds that check rather than a line of text.
 - **Stays small:** repeats get merged into one rule, each file stays under about 60 lines, and facts older than 6 months get re-checked.
 - **Coding standards:** a short list that changes how code gets written (build only what's asked, fail loudly, copy twice before sharing code, delete only what's confirmed unused, and more).
-- **session.md per project:** a local notes file with a "Start here" summary, key decisions and a dated log, so any new session can pick up the work. Each log entry feeds snags back into the lessons.
+- **session.md per project:** a local notes file with a "Start here" summary, key decisions and a dated log of every request (what was asked, decided, done, found and left open), so any new session can pick up the work. Each log entry feeds snags back into the lessons, and a long log moves to an archive file.
 - **Backups before edits:** the agent copies a lessons file into `backups/` before changing it (newest 5 kept), so a bad edit can be undone.
 - **Optional reminder hook (Claude Code):** after files are edited, a small script reminds the agent to save lessons and update `session.md`, at most every 30 minutes.
 - **Works across tools:** plain Markdown in the open Agent Skills format (`SKILL.md`). Nothing tool-specific inside.
@@ -98,7 +98,7 @@ Start a new session afterwards so the setting loads. Other tools: use their own 
 |---|---|
 | Before planning | Reads the project's `session.md` and the matching lessons, then researches anything risky in the plan |
 | While building | Follows `standards.md`, works in small steps, tests on the real target early, and finds the cause of a failure before trying another fix |
-| After a snag is fixed | Saves one lesson (rule or fact) and tells you in one line |
+| After a snag or a correction | Saves one lesson (a rule or fact, or a test or hook that catches it) and tells you in one line |
 | End of each piece of work | Updates `session.md` and saves any snag it missed |
 
 Files in `preflight/`:
